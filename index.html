@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran 30 Day Schedule 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Lateef&family=Libre+Baskerville:wght@400;700&display=swap');
+
+        :root {
+            --emerald-primary: #047857;
+            --emerald-dark: #064e3b;
+            --gold-accent: #d4af37;
+            --cream-bg: #faf9f6;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            font-family: 'Libre Baskerville', serif;
+            background-image: radial-gradient(#047857 0.5px, transparent 0.5px), radial-gradient(#047857 0.5px, var(--cream-bg) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-attachment: fixed;
+        }
+
+        .islamic-pattern-border {
+            background-color: white;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23047857' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            border: 2px solid var(--emerald-primary);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .arabic-script {
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+        }
+
+        .bismillah {
+            font-family: 'Lateef', serif;
+            font-size: 3.5rem;
+            color: var(--emerald-dark);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(4, 120, 87, 0.2);
+            border-color: var(--gold-accent);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--emerald-primary);
+            border-radius: 4px;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            margin: 1rem 0;
+        }
+        .ornament::before, .ornament::after {
+            content: "";
+            height: 1px;
+            background-color: var(--gold-accent);
+            flex-grow: 1;
+            margin: 0 10px;
+            max-width: 100px;
+        }
+
+        .checkbox-wrapper input:checked + div {
+            background-color: var(--emerald-primary);
+            border-color: var(--emerald-primary);
+        }
+        .checkbox-wrapper input:checked + div svg {
+            display: block;
+        }
+        
+        @media (max-width: 640px) {
+            .bismillah { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-lg border-b-4 border-emerald-600 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-800 via-emerald-500 to-emerald-800"></div>
+        <div class="max-w-4xl mx-auto px-4 py-8 text-center relative z-10">
+            
+            <div class="bismillah mb-2" dir="rtl">
+                بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+            </div>
+
+            <div class="ornament">
+                <i class="fas fa-star-and-crescent text-2xl text-emerald-700"></i>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold text-emerald-900 mb-2 font-[Cinzel Decorative]">
+                Quran Reading Schedule
+            </h1>
+            <p class="text-emerald-700 text-lg font-medium italic">Ramadan 2026 / 1447 AH</p>
+            <p class="text-gray-500 text-sm mt-2">Complete the Holy Quran in 30 Days</p>
+
+            <!-- Progress Bar -->
+            <div class="mt-8 bg-gray-200 rounded-full h-6 w-full max-w-md mx-auto relative overflow-hidden shadow-inner border border-gray-300">
+                <div id="progressBar" class="bg-emerald-600 h-full rounded-full transition-all duration-1000 ease-out flex items-center justify-center text-xs text-white font-bold" style="width: 0%">0%</div>
+            </div>
+            <p id="progressText" class="text-sm text-gray-600 mt-2">0 of 30 Juz Completed</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-6xl">
+        <div id="scheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-900 text-emerald-50 py-8 mt-auto border-t-4 border-yellow-600">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <i class="fas fa-mosque text-3xl text-yellow-500 mb-2"></i>
+            </div>
+            <p class="font-serif text-lg mb-2">Developed and compiled by</p>
+            <p class="font-bold text-xl text-yellow-400 font-[Cinzel Decorative]">Zaid Adib Ansari</p>
+            <p class="text-sm text-emerald-200 mt-1">The Balanced Middle Path Academy, LLC</p>
+            <div class="mt-6 text-xs text-emerald-400 opacity-70">
+                &copy; 2026 All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const scheduleData = [
+            { day: 1, juz: 1, range: "Al-Fatiha 1 - Al-Baqarah 141", arabic: "آلم" },
+            { day: 2, juz: 2, range: "Al-Baqarah 142 - Al-Baqarah 252", arabic: "سَيَقُولُ" },
+            { day: 3, juz: 3, range: "Al-Baqarah 253 - Al-Imran 92", arabic: "تِلْكَ ٱلرُّسُلُ" },
+            { day: 4, juz: 4, range: "Al-Imran 93 - An-Nisaa 23", arabic: "لَنْ تَنَالُوا" },
+            { day: 5, juz: 5, range: "An-Nisaa 24 - An-Nisaa 147", arabic: "وَٱلْمُحْصَنَاتُ" },
+            { day: 6, juz: 6, range: "An-Nisaa 148 - Al-Ma'idah 81", arabic: "لَا يُحِبُّ ٱللَّهُ" },
+            { day: 7, juz: 7, range: "Al-Ma'idah 82 - Al-An'am 110", arabic: "وَإِذَا سَمِعُوا" },
+            { day: 8, juz: 8, range: "Al-An'am 111 - Al-A'raf 87", arabic: "وَلَوْ أَنَّنَا" },
+            { day: 9, juz: 9, range: "Al-A'raf 88 - Al-Anfal 40", arabic: "قَالَ ٱلْمَلَأُ" },
+            { day: 10, juz: 10, range: "Al-Anfal 41 - At-Taubah 92", arabic: "وَٱعْلَمُوا" },
+            { day: 11, juz: 11, range: "At-Taubah 93 - Hud 5", arabic: "يَعْتَذِرُونَ" },
+            { day: 12, juz: 12, range: "Hud 6 - Yusuf 52", arabic: "وَمَا مِنْ دَابَّةٍ" },
+            { day: 13, juz: 13, range: "Yusuf 53 - Ibrahim 52", arabic: "وَمَا أُبَرِّئُ" },
+            { day: 14, juz: 14, range: "Al-Hijr 1 - An-Nahl 128", arabic: "رُبَمَا" },
+            { day: 15, juz: 15, range: "Al-Isra 1 - Al-Kahf 74", arabic: "سُبْحَانَ ٱلَّذِى" },
+            { day: 16, juz: 16, range: "Al-Kahf 75 - Ta-Ha 135", arabic: "قَالَ أَلَمْ" },
+            { day: 17, juz: 17, range: "Al-Anbiyaa 1 - Al-Hajj 78", arabic: "ٱقْتَرَبَ لِلنَّاسِ" },
+            { day: 18, juz: 18, range: "Al-Mu'minun 1 - Al-Furqan 20", arabic: "قَدْ أَفْلَحَ" },
+            { day: 19, juz: 19, range: "Al-Furqan 21 - An-Naml 55", arabic: "وَقَالَ ٱلَّذِينَ" },
+            { day: 20, juz: 20, range: "An-Naml 56 - Al-Ankabut 45", arabic: "أَمَّنْ خَلَقَ" },
+            { day: 21, juz: 21, range: "Al-Ankabut 46 - Al-Azhab 30", arabic: "اُتْلُ مَا أُوحِيَ" },
+            { day: 22, juz: 22, range: "Al-Azhab 31 - Ya-Sin 27", arabic: "وَمَنْ يَقْنُتْ" },
+            { day: 23, juz: 23, range: "Ya-Sin 28 - Az-Zumar 31", arabic: "وَمَا أنزلنا" },
+            { day: 24, juz: 24, range: "Az-Zumar 32 - Fussilat 46", arabic: "فَمَنْ أَظْلَمُ" },
+            { day: 25, juz: 25, range: "Fussilat 47 - Al-Jathiya 37", arabic: "إِلَيْهِ يُرَدُّ" },
+            { day: 26, juz: 26, range: "Al-Ahqaf 1 - Az-Zariyat 30", arabic: "حم" },
+            { day: 27, juz: 27, range: "Az-Zariyat 31 - Al-Hadid 29", arabic: "قَالَ فَمَا خَطْبُكُم" },
+            { day: 28, juz: 28, range: "Al-Mujadila 1 - At-Tahrim 12", arabic: "قَدْ سَمِعَ ٱللَّهُ" },
+            { day: 29, juz: 29, range: "Al-Mulk 1 - Al-Mursalat 50", arabic: "تَبَارَكَ ٱلَّذِى" },
+            { day: 30, juz: 30, range: "An-Naba 1 - An-Nas 6", arabic: "عَمَّ" }
+        ];
+
+        // Initialize State from LocalStorage
+        const savedState = JSON.parse(localStorage.getItem('quranScheduleState2026')) || {};
+
+        function renderSchedule() {
+            const grid = document.getElementById('scheduleGrid');
+            grid.innerHTML = '';
+            
+            let completedCount = 0;
+
+            scheduleData.forEach((item) => {
+                const isChecked = savedState[item.day] || false;
+                if (isChecked) completedCount++;
+
+                const card = document.createElement('div');
+                card.className = `islamic-pattern-border rounded-xl p-5 relative card-hover flex flex-col justify-between h-full ${isChecked ? 'bg-emerald-50 border-emerald-400' : 'bg-white'}`;
+                
+                // Card Content
+                const content = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-emerald-100 text-emerald-800 rounded-lg px-3 py-1 text-sm font-bold border border-emerald-200">
+                            Day ${item.day}
+                        </div>
+                        <span class="arabic-script text-2xl text-emerald-700 dir-rtl" dir="rtl">${item.arabic}</span>
+                    </div>
+                    
+                    <div class="mb-6 text-center">
+                        <h3 class="text-xl font-bold text-gray-800 font-[Cinzel Decorative] mb-1">Juz ${item.juz}</h3>
+                        <p class="text-sm text-gray-600 font-serif italic">${item.range}</p>
+                    </div>
+
+                    <div class="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider ${isChecked ? 'text-emerald-600' : 'text-gray-400'}">
+                            ${isChecked ? 'Completed' : 'Mark as Read'}
+                        </span>
+                        
+                        <label class="checkbox-wrapper cursor-pointer relative">
+                            <input type="checkbox" class="sr-only" 
+                                onchange="toggleDay(${item.day})" 
+                                ${isChecked ? 'checked' : ''}>
+                            <div class="w-8 h-8 border-2 border-gray-300 rounded-full flex items-center justify-center transition-colors duration-200 bg-white hover:border-emerald-500">
+                                <svg class="w-5 h-5 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                        </label>
+                    </div>
+                `;
+                
+                card.innerHTML = content;
+                grid.appendChild(card);
+            });
+
+            updateProgress(completedCount);
+        }
+
+        function toggleDay(day) {
+            savedState[day] = !savedState[day];
+            localStorage.setItem('quranScheduleState2026', JSON.stringify(savedState));
+            renderSchedule();
+        }
+
+        function updateProgress(count) {
+            const percentage = Math.round((count / 30) * 100);
+            const bar = document.getElementById('progressBar');
+            const text = document.getElementById('progressText');
+            
+            bar.style.width = `${percentage}%`;
+            bar.innerText = `${percentage}%`;
+            text.innerText = `${count} of 30 Juz Completed`;
+            
+            if(count === 30) {
+                bar.classList.remove('bg-emerald-600');
+                bar.classList.add('bg-yellow-500'); // Gold for completion
+                text.innerHTML = '<span class="text-emerald-700 font-bold">Alhamdulillah! You have completed the Quran.</span>';
+            }
+        }
+
+        // Initial Render
+        renderSchedule();
+
+    </script>
+</body>
+</html>
